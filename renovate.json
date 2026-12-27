@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "customManagers:dockerfileVersions"],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "The release tags have a v, the Dockerfile versions do not.",
+      "matchDatasources": ["github-releases"],
+      "extractVersion": "^v(?<version>.+)$"
+    }
+  ]
+}
